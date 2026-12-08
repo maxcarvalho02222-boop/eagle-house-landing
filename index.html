@@ -135,13 +135,17 @@ footer{text-align:center;font-size:11px;color:#7b99b0;line-height:1.9;padding:22
 <div class="card"><b>残置物処分</b><br><span>空き家もそのまま相談可</span></div>
 <div class="card"><b>伐採・整地</b><br><span>地中埋設物の撤去も</span></div>
 </div></section>
+<section><h2>動画で分かる！解体の流れ</h2>
+<p style="text-align:center;font-size:13px;color:#5a6b7d;margin:0 0 12px">調査から整地まで、約1分の動画でご紹介します（音声が出ます）</p>
+<div style="text-align:center"><video controls autoplay muted loop playsinline preload="metadata" poster="video/demolicao-poster.jpg" style="width:100%;max-width:340px;border-radius:16px;box-shadow:0 10px 28px rgba(20,50,90,.18)"><source src="video/demolicao-web.mp4" type="video/mp4"></video></div>
+</section>
 <section><h2>他社より 3%〜10% お安く</h2>
 <div style="background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(39,75,99,.07);padding:16px;margin-top:14px">
 <div style="font-size:12px;color:#7b99b0;text-align:center">例えば、他社のお見積りが…</div>
 <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;text-align:center">
 <div><div style="font-size:11px;color:#7b99b0">他社見積り</div><div style="font-size:19px;font-weight:900;color:#5b7a93">200万円</div></div>
 <div style="font-size:20px;color:#c99612;font-weight:900">→</div>
-<div><div style="font-size:11px;color:#c99612;font-weight:700">イーグルハウス</div><div style="font-size:22px;font-weight:900;color:#1d6fb8">180万円〜</div></div>
+<div><div style="font-size:11px;color:#c99612;font-weight:700">イーグルハウス</div><div id="eagle-price" style="font-size:22px;font-weight:900;color:#1d6fb8">200万円</div></div>
 </div>
 <div style="font-size:11.5px;color:#5b7a93;text-align:center;margin-top:8px;line-height:1.7">他社のお見積書をお持ちの方は、ぜひ見比べてください。</div>
 <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px;text-align:center">
@@ -175,4 +179,27 @@ footer{text-align:center;font-size:11px;color:#7b99b0;line-height:1.9;padding:22
 <footer>株式会社イーグルハウス<br>〒252-0822 神奈川県藤沢市葛原1670-1<br>電話：0466-52-7474（受付 9:00–18:00）<br>メール：<a href="mailto:eaglehouse@mdc-inc.jp">eaglehouse@mdc-inc.jp</a></footer>
 
 </div><div class="bottom"><a class="cta2" href="https://maxcarvalho02222-boop.github.io/eagle-house-form/" target="_blank" rel="noopener">無料見積り</a><a class="tel2" href="tel:0466527474">電話する</a></div>
+
+<script>
+(function(){
+  var el = document.getElementById('eagle-price');
+  if (!el) return;
+  var FROM = 200, TO = 180, DUR = 1600, started = false;
+  function setState(t){
+    if (t >= DUR) { el.textContent = '180\u4e07\u5186\u301c'; return; }
+    var k = t / DUR, e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(FROM + (TO - FROM) * e) + '\u4e07\u5186';
+  }
+  function run(){
+    if (started) return; started = true;
+    var t0 = performance.now();
+    function frame(now){ var t = now - t0; setState(t); if (t < DUR) requestAnimationFrame(frame); }
+    requestAnimationFrame(frame);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(el);
+  } else { run(); }
+})();
+</script>
 </body></html>
